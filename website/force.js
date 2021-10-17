@@ -1,5 +1,3 @@
-// This is adapted from https://bl.ocks.org/mbostock/2675ff61ea5e063ede2b5d63c08020c7
-
 var svg = d3.select("svg"),
     width = +svg.attr("width"),
     height = +svg.attr("height");
@@ -11,7 +9,7 @@ var simulation = d3.forceSimulation()
     .force("charge", d3.forceManyBody())
     .force("center", d3.forceCenter(width / 2, height / 2));
 
-d3.json("./force.json", function (error, graph) {
+d3.json("../force.json", function (error, graph) {
     if (error) throw error;
 
     var link = svg.append("g")
@@ -29,7 +27,7 @@ d3.json("./force.json", function (error, graph) {
         .call(d3.drag()
             .on("start", dragstarted)
             .on("drag", dragged)
-            .on("end", dragended))
+            .on("end", dragended));
 
     node.append("title")
         .text(function (d) {
@@ -60,10 +58,10 @@ d3.json("./force.json", function (error, graph) {
 
         node
             .attr("cx", function (d) {
-                return Math.abs(+Number(d.pos[0]));
+                return d.x;
             })
             .attr("cy", function (d) {
-                return Math.abs(Number(d.pos[1]));
+                return d.y;
             });
     }
 });
